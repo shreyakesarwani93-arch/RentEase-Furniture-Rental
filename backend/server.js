@@ -1034,10 +1034,6 @@ app.put("/admin/maintenance-requests/:id", adminMiddleware, (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-const server = app.listen(PORT,"127.0.0.1", () => {
-  console.log("RentEase server is listening!");
-  console.log("Address:",server.address());
-});
-server.on("error",(error) => {
-  console.log("SERVER ERROR:",error);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
 });
