@@ -44,7 +44,7 @@ function App() {
     const fetchProductAvailability = async () => {
       try {
         const response = await fetch (
-          "http://localhost:5000/rental-products"
+          "https://rentease-backend-ptha.onrender.com/rental-products"
         );
 
         const data = await response.json();
@@ -82,7 +82,7 @@ function App() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/my-product-reviews/" +
+        "https://rentease-backend-ptha.onrender.com/my-product-reviews/" +
           encodeURIComponent(loggedInUser.mobile),
         {
           headers: {
@@ -113,7 +113,7 @@ function App() {
     const token = sessionStorage.getItem("customerToken");
 
     const response = await fetch(
-      "http://localhost:5000/my-rental-requests/" + user.mobile,
+      "https://rentease-backend-ptha.onrender.com/my-rental-requests/" + user.mobile,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -149,7 +149,7 @@ const submitMaintenanceRequest = async () => {
     const token = sessionStorage.getItem("customerToken");
 
     const response = await fetch(
-      "http://localhost:5000/maintenance-request",
+      "https://rentease-backend-ptha.onrender.com/maintenance-request",
       {
         method: "POST",
         headers: {
@@ -184,7 +184,7 @@ const fetchMyMaintenanceRequests = async () => {
     const token = sessionStorage.getItem("customerToken");
 
     const response = await fetch(
-      "http://localhost:5000/my-maintenance-requests",
+      "https://rentease-backend-ptha.onrender.com/my-maintenance-requests",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -212,7 +212,7 @@ const fetchMyMaintenanceRequests = async () => {
     const token = sessionStorage.getItem("customerToken");
 
     const response = await fetch(
-      "http://localhost:5000/my-rental-requests/" + loggedInUser.mobile,
+      "https://rentease-backend-ptha.onrender.com/my-rental-requests/" + loggedInUser.mobile,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -239,7 +239,7 @@ const fetchMyMaintenanceRequests = async () => {
 const fetchMaintenanceRequests = async () => {
   try {
     const response = await fetch(
-      "http://localhost:5000/admin/maintenance-requests",
+      "https://rentease-backend-ptha.onrender.com/admin/maintenance-requests",
       {
         headers: {
           Authorization: `Bearer ${sessionStorage.getItem("adminToken")}`,
@@ -265,7 +265,7 @@ const fetchMaintenanceRequests = async () => {
 const updateMaintenanceRequest = async (id, request_status, admin_remark) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/admin/maintenance-requests/${id}`,
+      `https://rentease-backend-ptha.onrender.com/admin/maintenance-requests/${id}`,
       {
         method: "PUT",
         headers: {
@@ -489,7 +489,7 @@ const downloadInvoice = (request) => {
 const fetchProductReviews = async (productName) => {
   try {
     const response = await fetch(
-      "http://localhost:5000/product-reviews/" +
+      "https://rentease-backend-ptha.onrender.com/product-reviews/" +
         encodeURIComponent(productName)
     );
 
@@ -527,7 +527,7 @@ const submitProductReview = async (e) => {
     }
 
     const response = await fetch(
-      "http://localhost:5000/product-reviews",
+      "https://rentease-backend-ptha.onrender.com/product-reviews",
       {
         method: "POST",
         headers: {
@@ -567,7 +567,7 @@ const fetchAllRequests = async () => {
     const token = sessionStorage.getItem("adminToken");
 
     const response = await fetch(
-      "http://localhost:5000/admin/rental-requests",
+      "https://rentease-backend-ptha.onrender.com/admin/rental-requests",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -596,7 +596,7 @@ const updateRequestStatus = async (requestId, newStatus) => {
     const token = sessionStorage.getItem("adminToken");
 
     const response = await fetch(
-      `http://localhost:5000/admin/rental-requests/${requestId}/status`,
+      `https://rentease-backend-ptha.onrender.com/admin/rental-requests/${requestId}/status`,
       {
         method: "PUT",
         headers: {
@@ -632,7 +632,7 @@ const updateDeliveryPickup = async (requestId, deliveryStatus, actualDeliveryDat
     }
 
     const response = await fetch(
-      `http://localhost:5000/admin/rental-requests/${requestId}/delivery-pickup`,
+      `https://rentease-backend-ptha.onrender.com/admin/rental-requests/${requestId}/delivery-pickup`,
       {
         method: "PUT",
         headers: {
@@ -673,7 +673,7 @@ const updateDeliveryPickup = async (requestId, deliveryStatus, actualDeliveryDat
     }
 
     const response = await fetch(
-      `http://localhost:5000/admin/products/${productId}/availability`,
+      `https://rentease-backend-ptha.onrender.com/admin/products/${productId}/availability`,
       {
         method: "PUT",
         headers: {
@@ -710,7 +710,7 @@ const updateDeliveryPickup = async (requestId, deliveryStatus, actualDeliveryDat
 const updateOrderTracking = async (requestId, status, message) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/admin/rental-requests/${requestId}/tracking`,
+      `https://rentease-backend-ptha.onrender.com/admin/rental-requests/${requestId}/tracking`,
       {
         method: "POST",
         headers: {
@@ -743,7 +743,7 @@ const updateOrderTracking = async (requestId, status, message) => {
 const fetchOrderTracking = async (requestId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/rental-requests/${requestId}/tracking`,
+      `https://rentease-backend-ptha.onrender.com/rental-requests/${requestId}/tracking`,
       {
         headers: {
           Authorization: `Bearer ${sessionStorage.getItem("customerToken")}`,
@@ -1115,7 +1115,7 @@ for (const item of cart) {
     item.securityDeposit * item.quantity;
 
   const response = await fetch(
-    "http://localhost:5000/rental-request",
+    "https://rentease-backend-ptha.onrender.com/rental-request",
     {
       method: "POST",
       headers: {
@@ -1466,7 +1466,7 @@ for (const item of cart) {
 
         try {
           const response = await fetch(
-            "http://localhost:5000/admin/change-password",
+            "https://rentease-backend-ptha.onrender.com/admin/change-password",
             {
               method: "PUT",
               headers: {
@@ -1738,7 +1738,7 @@ for (const item of cart) {
 
         try {
   const response = await fetch(
-    `http://localhost:5000/cancel-rental-request/${request.id}`,
+    `https://rentease-backend-ptha.onrender.com/cancel-rental-request/${request.id}`,
     {
       method: "PUT",
       headers: {
@@ -1808,7 +1808,7 @@ for (const item of cart) {
 
         try {
           const response = await fetch(
-            `http://localhost:5000/cancel-rental-request/${request.id}`,
+            `https://rentease-backend-ptha.onrender.com/cancel-rental-request/${request.id}`,
             {
               method: "PUT",
               headers: {
@@ -1864,7 +1864,7 @@ for (const item of cart) {
 
         try {
           const response = await fetch(
-            "http://localhost:5000/admin/login",
+            "https://rentease-backend-ptha.onrender.com/admin/login",
             {
               method: "POST",
               headers: {
@@ -1955,7 +1955,7 @@ for (const item of cart) {
     try {
       const endpoint = formMode === "register" ? "/register" : "/login";
 
-      const response = await fetch("http://localhost:5000" + endpoint, {
+      const response = await fetch("https://rentease-backend-ptha.onrender.com" + endpoint, {
         method: "POST",
         headers: {
               "Content-Type": "application/json",
@@ -2383,7 +2383,7 @@ try {
   }
 
   const response = await fetch(
-    "http://localhost:5000/rental-request",
+    "https://rentease-backend-ptha.onrender.com/rental-request",
     {
       method: "POST",
       headers: {
